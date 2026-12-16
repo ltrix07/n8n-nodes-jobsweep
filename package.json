@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-jobsweep",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "n8n community node for JobSweep: search 3.6M open jobs from 100,000+ company career sites, check whether a job link is still open",
 	"license": "MIT",
 	"homepage": "https://jobsweep.works/api",
