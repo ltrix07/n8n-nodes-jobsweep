@@ -1,0 +1,42 @@
+{
+	"name": "JobSweep: remote Python jobs",
+	"nodes": [
+		{
+			"parameters": {},
+			"name": "Manual Trigger",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [0, 0]
+		},
+		{
+			"parameters": {
+				"resource": "job",
+				"operation": "search",
+				"query": "python",
+				"pageSize": 25,
+				"filters": {
+					"remote": "remote",
+					"max_age_days": 7
+				}
+			},
+			"name": "JobSweep",
+			"type": "n8n-nodes-jobsweep.jobSweep",
+			"typeVersion": 1,
+			"position": [220, 0]
+		},
+		{
+			"parameters": {
+				"fieldToSplitOut": "items",
+				"options": {}
+			},
+			"name": "Split Out",
+			"type": "n8n-nodes-base.splitOut",
+			"typeVersion": 1,
+			"position": [440, 0]
+		}
+	],
+	"connections": {
+		"Manual Trigger": { "main": [[{ "node": "JobSweep", "type": "main", "index": 0 }]] },
+		"JobSweep": { "main": [[{ "node": "Split Out", "type": "main", "index": 0 }]] }
+	}
+}
